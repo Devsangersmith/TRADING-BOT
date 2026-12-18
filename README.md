@@ -38,8 +38,12 @@ ALLOW_LIVE_ORDERS=false
 4. Start in dry-run mode:
 
 ```powershell
-python -m src.main --once
+.\run_windows.ps1
 ```
+
+The launcher loads `.env`, verifies the native `MetaTrader5` package and required MT5
+values, and runs one bounded cycle. Linux/Codespaces cannot initialize the official
+native MT5 package; use the mock path there.
 
 Only set both `DRY_RUN=false` and `ALLOW_LIVE_ORDERS=true` after demo verification. The adapter and executor keep live/demo orders blocked unless both explicit unlock flags are set.
 
