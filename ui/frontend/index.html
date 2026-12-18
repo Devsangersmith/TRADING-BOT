@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>MT5 Bot Control</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; background: #111827; color: #e5e7eb; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .card { background: #1f2937; border-radius: 8px; padding: 1rem; }
+    .meter { height: 14px; background: #374151; }
+    .meter > div { height: 100%; background: #ef4444; width: 0; }
+    input, button { margin-top: .5rem; }
+  </style>
+</head>
+<body>
+  <h1>MT5 Bot Dashboard</h1>
+  <div class="grid">
+    <div class="card">Connection: <strong id="health">-</strong></div>
+    <div class="card">DRY_RUN: <strong id="dry">-</strong></div>
+    <div class="card">UTC session: <strong id="session">-</strong></div>
+    <div class="card">Daily drawdown:
+      <div class="meter"><div id="drawdown"></div></div>
+      <span id="drawdownText">0%</span>
+    </div>
+  </div>
+  <div class="card"><h2>Positions</h2><pre id="positions">[]</pre></div>
+  <div class="card"><h2>Signals / rejection</h2><pre id="signals">-</pre></div>
+  <div class="card">
+    <h2>Correlated logs</h2>
+    <input id="correlation" placeholder="correlation_id">
+    <button onclick="loadLogs()">Filter</button>
+    <pre id="logs"></pre>
+  </div>
+  <div class="card">
+    <h2>Confirmed controls</h2>
+    <input id="controlToken" type="password" placeholder="UI control token">
+    <select id="controlAction">
+      <option value="pause">pause</option>
+      <option value="resume">resume</option>
+      <option value="dry_run_on">DRY_RUN on</option>
+      <option value="dry_run_off">DRY_RUN off</option>
+    </select>
+    <label><input id="confirm" type="checkbox"> I explicitly confirm</label>
+    <button onclick="sendControl()">Submit control request</button>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

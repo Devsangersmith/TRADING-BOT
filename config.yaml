@@ -1,0 +1,36 @@
+broker:
+  provider: mock
+  dry_run: true
+  allow_live_orders: false
+
+trading:
+  symbols:
+    - EURUSD
+    - XAUUSD
+  timeframe: M1
+  session_utc:
+    start: "07:00"
+    end: "16:00"
+  max_spread_points: 25
+  max_slippage_points: 15
+  idempotency_window_sec: 120
+
+risk:
+  risk_per_trade_pct: 0.5
+  max_daily_drawdown_pct: 3.0
+  max_concurrent_trades: 2
+  min_lot: 0.01
+  max_lot: 0.50
+
+state_and_logging:
+  state_path: logs/state.json
+  log_dir: logs
+  rotate_max_bytes: 5242880
+  rotate_backups: 5
+  include_correlation_id: true
+
+ui:
+  host: 127.0.0.1
+  port: 8001
+  require_auth_for_controls: true
+  require_confirmation_for_live_toggle: true
